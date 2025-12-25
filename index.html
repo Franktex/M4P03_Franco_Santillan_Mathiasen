@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID Álbum / ID Registro</th>
+                <th>Título</th>
+                <th>Imagen</th>
+            </tr>
+        </thead>
+        <tbody id="tabla-contenido">
+            </tbody>
+    </table>
+
+    <script>
+        const tabla = document.getElementById('tabla-contenido');
+
+        async function obtenerImagenes() {
+            try {
+                const respuesta = await fetch('https://jsonplaceholder.typicode.com/photos');
+                const datos = await respuesta.json();
+                
+                const primerasVeinte = datos.slice(0, 20);
+
+                primerasVeinte.forEach(foto => {
+                    const fila = document.createElement('tr');
+                    fila.innerHTML = `
+                        <td>
+                            <strong>Álbum:</strong> ${foto.albumId} <br>
+                            <strong>Registro (ID):</strong> ${foto.id}
+                        </td>
+                        <td>${foto.title}</td>
+                        <td>
+                            <img src="${foto.url}" alt="${foto.title}">
+                        </td>
+                    `;
+
+                    tabla.appendChild(fila);
+                });
+
+            } catch (error) {
+                console.error("Error al obtener datos:", error);
+            }
+        }
+        obtenerImagenes();
+    </script>
+
+</body>
+</html>
