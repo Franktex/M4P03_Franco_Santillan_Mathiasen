@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,50 +8,94 @@
 </head>
 <body>
 
+    <button id="btnCrear">Añadir Nuevo Registro (POST)</button>
+
     <table>
         <thead>
             <tr>
-                <th>ID Álbum / ID Registro</th>
+                <th>ID Álbum / Registro</th>
                 <th>Título</th>
                 <th>Imagen</th>
+                <th>¿Eliminar Registro?</th> 
             </tr>
         </thead>
-        <tbody id="tabla-contenido">
-            </tbody>
+        <tbody id="tabla-contenido"></tbody>
     </table>
 
     <script>
         const tabla = document.getElementById('tabla-contenido');
-
+        const btnCrear = document.getElementById('btnCrear');
+        
         async function obtenerImagenes() {
             try {
                 const respuesta = await fetch('https://jsonplaceholder.typicode.com/photos');
                 const datos = await respuesta.json();
-                
+
                 const primerasVeinte = datos.slice(0, 20);
 
                 primerasVeinte.forEach(foto => {
                     const fila = document.createElement('tr');
                     fila.innerHTML = `
                         <td>
-                            <strong>Álbum:</strong> ${foto.albumId} <br>
-                            <strong>Registro (ID):</strong> ${foto.id}
+                            <strong>Álbum:</strong> ${foto.albumId} <br> 
+                            <strong>Registro (ID)</strong> ${foto.id}
                         </td>
                         <td>${foto.title}</td>
                         <td>
                             <img src="${foto.url}" alt="${foto.title}">
+                        </td>
+                        <td>
+                            <button class="btn-delete" onclick="eliminarRegistro(${foto.id}, this)">Eliminar</button>
                         </td>
                     `;
 
                     tabla.appendChild(fila);
                 });
 
-            } catch (error) {
-                console.error("Error al obtener datos:", error);
+            } catch (error) { 
+                console.error("Error:", error); 
             }
         }
+
+        async function eliminarRegistro(id, boton) {
+            try {
+                const respuesta = await fetch(`https://jsonplaceholder.typicode.com/photos/${id}`, {
+                    method: 'DELETE'
+                });
+
+                if (respuesta.ok) {
+                    console.log(`Registro ${id} eliminado correctamente en la API.`);
+                    const fila = boton.closest('tr');
+                    fila.remove();
+                }
+            } catch (error) { console.error("Error al borrar:", error); }
+        }
+
+        btnCrear.addEventListener('click', async () => {
+            const nuevoDato = {
+                albumId: 1,
+                thumbnail: null,
+                title: "nombre del alumno",
+                url: "https://cursos.com/wp-content/uploads/2021/04/academia-tokio-school.jpg",
+            };
+
+            try {
+                const respuesta = await fetch('https://jsonplaceholder.typicode.com/photos', {
+                    method: 'POST',
+                    body: JSON.stringify(nuevoDato),
+                    headers: {
+                        'Content-type': 'application/json; charset=UTF-8',
+                    },
+                });
+
+                const resultado = await respuesta.json();
+                console.log("Resultado de la inserción (POST):", resultado);
+                alert("Registro creado con éxito");
+
+            } catch (error) { console.error("Error al crear:", error); }
+        });
         obtenerImagenes();
     </script>
-
+    
 </body>
 </html>

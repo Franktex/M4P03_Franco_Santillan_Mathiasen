@@ -19,3 +19,22 @@ img {
     height: 100px; 
     border-radius: 8px; 
 }
+
+.btn-delete { 
+    background-color: #ff4444; 
+    color: white; 
+    border: none; 
+    padding: 8px; 
+    cursor: pointer; 
+    border-radius: 4px; 
+}
+
+#btnCrear {
+    padding: 10px 20px; 
+    background-color: #4CAF50; 
+    color: white; 
+    border: none; 
+    border-radius: 5px; 
+    cursor: pointer; 
+    font-size: 16px; 
+    margin-bottom: 10px; }
